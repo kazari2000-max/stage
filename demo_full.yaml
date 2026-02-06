@@ -1,0 +1,89 @@
+title: "AIコメンテーター討論番組（デモ）"
+agents: [a, b, c]
+
+sections:
+  # ① MC挨拶 & 自己紹介誘導
+  - id: 1
+    title: "OP挨拶"
+    type: pause
+    message: "【MC】挨拶と自己紹介誘導を行ってください。（マイクOFF）\n完了したら [Enter] で次へ"
+
+  # ② 3人の自己紹介
+  - id: 2
+    title: "自己紹介"
+    type: sequence
+    steps:
+      - agent: a
+        text: "自己紹介をする"
+      - agent: b
+        text: "自己紹介をする"
+      - agent: c
+        text: "自己紹介をする"
+
+  # ③ MC話題提示
+  - id: 3
+    title: "話題提示"
+    type: pause
+    message: "【MC】話題「AIと倫理」について取り上げてください。\n完了したら [Enter] で次へ"
+
+  # ④ VTR
+  - id: 4
+    title: "VTR視聴"
+    type: pause
+    message: "【VTR】再生中...（MCはマイクOFF）\n視聴が完了したら [Enter] で次へ"
+
+  # ⑤ MC質問（Aへ）
+  - id: 5
+    title: "MCまとめ＆質問"
+    type: pause
+    message: "【MC】VTRについてまとめ、Aさんに意見を求めてください。\n話し終わったら [Enter] を押すとAが回答を始めます。"
+
+  # ⑥〜⑦ 議論（Sequence）
+  - id: 6
+    title: "議論パート"
+    type: sequence
+    steps:
+      - agent: a
+        text: "はい。VTRを見て感じたのは、技術の進歩とルールのバランスですね。もっと積極的に活用すべきだと思います！"
+      - agent: c
+        text: "そうですね！AIが友達になる未来、ワクワクしますよね。細かいことはなんとかなりますよ！"
+      - agent: b
+        text: "お二人とも楽観的すぎませんか？プライバシーや責任の所在など、解決すべき課題は山積みです。"
+      - agent: a
+        text: "Bさんの言うことも分かりますが、まずはやってみることが大切じゃないでしょうか？"
+      - agent: c
+        text: "そうそう、失敗から学ぶことも多いですしね！"
+      - agent: b
+        text: "失敗の影響が大きすぎる場合があるんですよ...まあ、議論は尽きませんね。"
+
+  # ⑦ 議論終了通知
+  - id: 7
+    title: "議論終了"
+    type: pause
+    message: "【MC】議論が一段落しました。ここから1対1の振り返りに移ります。\n準備ができたら [Enter] でAとの会話へ"
+
+  # ⑧ Aと1on1
+  - id: 8
+    title: "1on1 (A)"
+    type: 1on1
+    agent: a
+    intro_prompt: "MCの質問に答えて、先程の議論の補足や感想を述べてください。"
+  
+  # ⑨ Bと1on1
+  - id: 9
+    title: "1on1 (B)"
+    type: 1on1
+    agent: b
+    intro_prompt: "MCの質問に答えて、先程の議論でのご自身の立場の補足をしてください。"
+
+  # ⑩ Cと1on1
+  - id: 10
+    title: "1on1 (C)"
+    type: 1on1
+    agent: c
+    intro_prompt: "MCの質問に答えて、議論全体の感想を楽しく述べてください。"
+
+  - id: 11
+    title: "エンディング"
+    type: pause
+    message: "【MC】番組終了です。お疲れ様でした！（[Enter]で終了）"

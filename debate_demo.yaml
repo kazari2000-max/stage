@@ -1,0 +1,27 @@
+title: "歴史的AI討論会"
+agents: [a, b, c]
+
+sections:
+  - id: 1
+    type: pause
+    message: "【MC】歴史を変えるAI討論会、まもなく開始です。\nキャラクター:\n A: 北条政子\n B: 織田信長\n C: 陽キャAI\n\n準備ができたら [Enter] で討論開始！"
+
+  - id: 2
+    type: free_debate
+    topic: "ホトトギスが鳴かない時、どう対処すべきか？（殺す/待つ/鳴かせる）"
+    duration: 6
+    order: [b, a, c] # 信長からスタート
+
+  - id: 3
+    type: pause
+    message: "【MC】激しい議論でした...。\n次は現代のテーマで語ってもらいましょう。（[Enter]で次へ）"
+
+  - id: 4
+    type: free_debate
+    topic: "現代の若者の『タイパ（タイムパフォーマンス）』重視の生き方についてどう思うか"
+    duration: 5
+    order: [c, b, a] # 現代っ子(C)からスタート
+
+  - id: 5
+    type: pause
+    message: "【MC】終了です。お疲れ様でした！"
